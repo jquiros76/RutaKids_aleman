@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruta360 Kids – Tiere auf Deutsch 🐾</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --schwarz: #1A1A1A;
+    --rot:     #DD0000;
+    --gold:    #FFCC00;
+    --dunkel:  #2D2D2D;
+    --card:    #FFFFFF;
+    --bg:      #FFFBF0;
+    --text:    #1A1A1A;
+    --muted:   #7A6A4A;
+    --gruen:   #2E7D32;
+    --blau:    #1565C0;
+    --coral:   #E53935;
+    --purple:  #7B1FA2;
+    --radius:  20px;
+    --shadow:  0 8px 32px rgba(26,26,26,0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* ── HEADER ── */
+  .app-header {
+    background: var(--schwarz);
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 4px 0 var(--rot), 0 8px 0 var(--gold);
+  }
+  .header-inner {
+    max-width: 900px; margin: 0 auto; padding: 14px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .logo { font-family: 'Fredoka One', cursive; color: #fff; font-size: 1.5rem; letter-spacing: 1px; }
+  .logo span { color: var(--gold); }
+  .de-badge {
+    background: rgba(255,255,255,0.12); border-radius: 50px; padding: 4px 12px;
+    color: #fff; font-size: 0.75rem; font-weight: 700;
+    border: 1px solid rgba(255,204,0,0.4);
+  }
+  .stats-bar { display: flex; gap: 10px; }
+  .stat-pill {
+    background: rgba(255,255,255,0.1); border-radius: 50px; padding: 6px 14px;
+    color: #fff; font-size: 0.85rem; font-weight: 700;
+    display: flex; align-items: center; gap: 5px;
+    border: 1px solid rgba(255,204,0,0.3);
+  }
+  .progress-strip {
+    display: flex; height: 6px;
+  }
+  .ps-black { background: var(--schwarz); flex: 1; }
+  .ps-red   { background: var(--rot);     flex: 1; }
+  .ps-gold  { background: var(--gold);    flex: 1; overflow: hidden; }
+  .progress-fill-gold { height: 100%; background: #fff; transition: width 0.6s ease; width: 0%; }
+
+  /* ── NAV ── */
+  .nav-tabs { background: #111; display: flex; overflow-x: auto; scrollbar-width: none; }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex-shrink: 0; background: none; border: none; color: rgba(255,255,255,0.45);
+    padding: 12px 16px; font-family: 'Nunito', sans-serif; font-size: 0.78rem;
+    font-weight: 700; cursor: pointer; border-bottom: 3px solid transparent;
+    transition: all 0.2s; white-space: nowrap;
+  }
+  .tab-btn.active, .tab-btn:hover { color: var(--gold); border-bottom-color: var(--gold); }
+  .tab-btn.done { color: #81C784; }
+  .tab-btn.done::after { content: ' ✓'; }
+
+  /* ── MAIN ── */
+  .main { max-width: 900px; margin: 0 auto; padding: 24px 16px 80px; }
+  .section-panel { display: none; animation: fadeIn 0.4s ease; }
+  .section-panel.active { display: block; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+  .section-header { text-align: center; margin-bottom: 28px; }
+  .section-icon { font-size: 3rem; line-height: 1; margin-bottom: 8px; }
+  .section-title { font-family: 'Fredoka One', cursive; font-size: 2rem; color: var(--schwarz); }
+  .section-subtitle { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+  .de-badge-inline {
+    display: inline-block; background: var(--schwarz); color: var(--gold);
+    border-radius: 50px; padding: 4px 14px; font-size: 0.78rem; font-weight: 700; margin-top: 6px;
+  }
+
+  /* ── GRAMMAR BOX ── */
+  .grammar-box {
+    background: #FFF8E1; border-left: 5px solid var(--gold);
+    border-radius: 14px; padding: 16px 20px; margin-bottom: 22px; font-size: 0.9rem;
+  }
+  .grammar-box strong { color: var(--rot); font-size: 0.95rem; }
+  .grammar-box .der { color: #1565C0; font-weight: 800; }
+  .grammar-box .die { color: #AD1457; font-weight: 800; }
+  .grammar-box .das { color: #2E7D32; font-weight: 800; }
+
+  /* ── VOCAB ── */
+  .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 14px; }
+  .vocab-card {
+    background: var(--card); border-radius: var(--radius); padding: 18px 12px;
+    text-align: center; box-shadow: var(--shadow); cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border-top: 4px solid transparent;
+  }
+  .vocab-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
+  .vocab-card.der { border-top-color: var(--blau); }
+  .vocab-card.die { border-top-color: #AD1457; }
+  .vocab-card.das { border-top-color: var(--gruen); }
+  .vocab-card .emoji { font-size: 2.5rem; }
+  .vocab-card .word { font-family: 'Fredoka One', cursive; font-size: 1rem; color: var(--schwarz); margin-top: 8px; }
+  .vocab-card .artikel { font-size: 0.8rem; font-weight: 800; margin-top: 2px; }
+  .vocab-card.der .artikel { color: var(--blau); }
+  .vocab-card.die .artikel { color: #AD1457; }
+  .vocab-card.das .artikel { color: var(--gruen); }
+  .vocab-card .pron { font-size: 0.7rem; color: var(--muted); }
+  .vocab-card .trans { font-size: 0.82rem; font-weight: 700; color: #333; margin-top: 4px; }
+
+  /* ── FLASHCARDS ── */
+  .fc-nav { display: flex; align-items: center; justify-content: center; gap: 20px; margin-bottom: 24px; }
+  .fc-count { font-family: 'Fredoka One', cursive; font-size: 1.1rem; color: var(--muted); }
+  .fc-wrapper { width: 100%; max-width: 360px; margin: 0 auto 24px; height: 260px; perspective: 1000px; }
+  .flashcard { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.5s ease; cursor: pointer; }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .fc-face { position: absolute; inset: 0; border-radius: var(--radius); backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; box-shadow: var(--shadow); }
+  .fc-front { background: var(--schwarz); color: #fff; }
+  .fc-back  { background: linear-gradient(135deg, var(--gold), #E5A800); transform: rotateY(180deg); color: var(--schwarz); }
+  .fc-emoji { font-size: 4rem; margin-bottom: 10px; }
+  .fc-hint  { font-size: 0.8rem; opacity: 0.6; margin-top: 8px; }
+  .fc-word  { font-family: 'Fredoka One', cursive; font-size: 1.9rem; }
+  .fc-artikel { font-size: 0.9rem; font-weight: 800; margin-top: 4px; }
+  .fc-artikel.der { color: var(--blau); }
+  .fc-artikel.die { color: #AD1457; }
+  .fc-artikel.das { color: var(--gruen); }
+  .fc-pron  { font-size: 0.82rem; margin-top: 4px; color: #555; }
+  .fc-trans { font-size: 1rem; font-weight: 700; margin-top: 8px; }
+  .fc-dots  { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+  .fc-dot   { width: 10px; height: 10px; border-radius: 50%; background: #ddd; cursor: pointer; transition: background 0.2s; }
+  .fc-dot.active { background: var(--schwarz); }
+  .fc-dot.seen   { background: var(--gruen); }
+
+  /* ── BTN ── */
+  .btn {
+    border: none; border-radius: 50px; padding: 12px 28px;
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1rem;
+    cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+  }
+  .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,0.2); }
+  .btn-schwarz { background: var(--schwarz); color: var(--gold); }
+  .btn-gold    { background: var(--gold); color: var(--schwarz); }
+  .btn-rot     { background: var(--rot); color: #fff; }
+  .btn-gruen   { background: var(--gruen); color: #fff; }
+  .btn-blau    { background: var(--blau); color: #fff; }
+  .btn-outline { background: #fff; color: var(--schwarz); border: 3px solid var(--schwarz); }
+  .btn-sm { padding: 8px 18px; font-size: 0.85rem; }
+  .btn-lg { padding: 16px 40px; font-size: 1.15rem; }
+
+  /* ── MATCHING ── */
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .match-col  { display: flex; flex-direction: column; gap: 10px; }
+  .match-item {
+    background: var(--card); border: 3px solid #E0D9C8; border-radius: 14px;
+    padding: 13px 14px; text-align: center; cursor: pointer; font-weight: 700;
+    font-size: 0.95rem; transition: all 0.2s; user-select: none;
+  }
+  .match-item:hover  { border-color: var(--gold); background: #FFFDE7; }
+  .match-item.selected { border-color: var(--rot); background: #FFEBEE; }
+  .match-item.matched  { border-color: var(--gruen); background: #E8F5E9; color: var(--gruen); cursor: default; }
+  .match-item.wrong    { border-color: var(--coral); background: #FFEBEE; animation: shake 0.4s; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+  .match-score-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--card); border-radius: var(--radius); padding: 14px 20px;
+    margin-bottom: 20px; box-shadow: var(--shadow);
+  }
+
+  /* ── LISTEN ── */
+  .listen-card { background: var(--card); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); margin-bottom: 20px; }
+  .listen-phrase {
+    font-family: 'Fredoka One', cursive; font-size: 1.45rem; text-align: center;
+    color: var(--schwarz); margin: 16px 0 24px; background: #FFF8E1;
+    border-radius: 12px; padding: 16px; border-left: 4px solid var(--gold);
+  }
+  .listen-btn {
+    width: 72px; height: 72px; border-radius: 50%; border: none;
+    background: var(--schwarz); color: var(--gold); font-size: 1.8rem;
+    cursor: pointer; margin: 0 auto 20px; display: block;
+    box-shadow: 0 6px 0 #000; transition: transform 0.15s;
+  }
+  .listen-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #000; }
+  .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .option-btn {
+    background: var(--card); border: 3px solid #E0D9C8; border-radius: 14px;
+    padding: 14px; font-family: 'Nunito', sans-serif; font-size: 1rem;
+    font-weight: 700; cursor: pointer; transition: all 0.2s; text-align: center;
+  }
+  .option-btn:hover:not(:disabled) { border-color: var(--gold); background: #FFFDE7; }
+  .option-btn.correct { border-color: var(--gruen); background: #E8F5E9; color: #1B5E20; }
+  .option-btn.wrong   { border-color: var(--coral); background: #FFEBEE; color: #B71C1C; }
+  .option-btn:disabled { cursor: default; }
+  .feedback-box { border-radius: 14px; padding: 14px 18px; margin-top: 16px; font-weight: 700; font-size: 0.95rem; display: none; }
+  .feedback-box.show { display: block; animation: fadeIn 0.3s; }
+  .next-btn-wrap { margin-top: 14px; text-align: center; animation: fadeIn 0.3s; }
+  .feedback-box.ok   { background: #E8F5E9; color: #1B5E20; border: 2px solid var(--gruen); }
+  .feedback-box.fail { background: #FFEBEE; color: #B71C1C; border: 2px solid var(--coral); }
+  .q-progress { font-size: 0.85rem; color: var(--muted); font-weight: 700; margin-bottom: 8px; }
+
+  /* ── FILL ── */
+  .fill-card { background: var(--card); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); margin-bottom: 20px; }
+  .fill-sentence { font-size: 1.3rem; font-weight: 700; text-align: center; margin: 16px 0 24px; color: var(--schwarz); line-height: 1.8; }
+  .fill-blank { display: inline-block; min-width: 100px; border-bottom: 3px solid var(--rot); padding: 4px 8px; color: var(--rot); font-family: 'Fredoka One', cursive; }
+  .fill-options { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 16px 0; }
+  .fill-opt {
+    background: #FFF8E1; border: 2px solid #FFE082; border-radius: 50px; padding: 8px 20px;
+    font-weight: 700; font-size: 1rem; cursor: pointer; transition: all 0.2s; color: var(--schwarz);
+  }
+  .fill-opt:hover:not(:disabled) { background: var(--schwarz); color: var(--gold); border-color: var(--schwarz); }
+  .fill-opt.correct { background: var(--gruen); border-color: var(--gruen); color: #fff; }
+  .fill-opt.wrong   { background: var(--coral); border-color: var(--coral); color: #fff; }
+  .explain-box { background: #FFF8E1; border: 2px solid var(--gold); border-radius: 12px; padding: 12px 16px; margin-top: 12px; font-size: 0.9rem; display: none; }
+  .explain-box.show { display: block; }
+
+  /* ── ORDER ── */
+  .order-card { background: var(--card); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); margin-bottom: 20px; }
+  .word-bank { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 20px 0; min-height: 50px; }
+  .word-tile {
+    background: var(--schwarz); color: var(--gold); border: none;
+    border-radius: 10px; padding: 10px 18px; font-family: 'Nunito', sans-serif;
+    font-weight: 800; font-size: 1rem; cursor: pointer; transition: all 0.2s;
+    box-shadow: 0 3px 0 #000;
+  }
+  .word-tile:active { transform: translateY(2px); box-shadow: 0 1px 0 #000; }
+  .word-tile.used { opacity: 0.3; cursor: not-allowed; }
+  .answer-slots {
+    min-height: 56px; border: 2px dashed #FFE082; border-radius: 12px; padding: 12px;
+    display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 20px; background: #FFFDE7;
+  }
+  .answer-chip { background: var(--rot); color: #fff; border-radius: 8px; padding: 8px 14px; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: all 0.2s; }
+  .answer-chip:hover { background: #B71C1C; }
+
+  /* ── DIALOGUES ── */
+  .dialogue-card { background: var(--card); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); margin-bottom: 20px; }
+  .dialogue-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 3px solid var(--gold); }
+  .dialogue-scene { font-size: 2rem; }
+  .dialogue-title { font-family: 'Fredoka One', cursive; font-size: 1.2rem; color: var(--schwarz); }
+  .dialogue-subtitle { font-size: 0.8rem; color: var(--muted); }
+  .chat-bubble { display: flex; gap: 12px; margin-bottom: 14px; animation: fadeIn 0.4s ease; }
+  .chat-bubble.right { flex-direction: row-reverse; }
+  .chat-avatar { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+  .avatar-a { background: var(--schwarz); }
+  .avatar-b { background: var(--gold); }
+  .bubble-text { max-width: 75%; border-radius: 18px; padding: 12px 16px; font-size: 0.95rem; font-weight: 600; line-height: 1.5; }
+  .bubble-a { background: #F5F5F5; color: var(--schwarz); border-bottom-left-radius: 4px; }
+  .bubble-b { background: #FFF8E1; color: var(--schwarz); border-bottom-right-radius: 4px; }
+  .bubble-de { font-family: 'Fredoka One', cursive; color: var(--rot); display: block; font-size: 1rem; }
+  .bubble-es { font-size: 0.8rem; color: var(--muted); margin-top: 2px; display: block; }
+  .dialogue-tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+  .dtab { background: #F5F5F5; border: 2px solid #E0D9C8; border-radius: 50px; padding: 8px 16px; font-weight: 700; font-size: 0.85rem; cursor: pointer; color: var(--schwarz); transition: all 0.2s; }
+  .dtab.active { background: var(--schwarz); color: var(--gold); border-color: var(--schwarz); }
+
+  /* ── CHALLENGE ── */
+  .challenge-scene { background: linear-gradient(135deg, var(--schwarz) 0%, var(--dunkel) 100%); border-radius: var(--radius); padding: 24px; text-align: center; margin-bottom: 24px; color: #fff; border-bottom: 4px solid var(--gold); }
+  .challenge-emoji { font-size: 4rem; display: block; margin-bottom: 8px; }
+  .challenge-title { font-family: 'Fredoka One', cursive; font-size: 1.6rem; color: var(--gold); }
+  .challenge-desc  { font-size: 0.95rem; margin-top: 6px; opacity: 0.85; }
+  .challenge-q { background: var(--card); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); margin-bottom: 20px; }
+  .challenge-q h3 { font-family: 'Fredoka One', cursive; font-size: 1.2rem; color: var(--schwarz); margin-bottom: 16px; }
+  .challenge-options { display: flex; flex-direction: column; gap: 10px; }
+  .copt { background: #FAFAFA; border: 3px solid #E0D9C8; border-radius: 14px; padding: 14px 18px; font-weight: 700; font-size: 1rem; cursor: pointer; text-align: left; transition: all 0.2s; }
+  .copt:hover:not(:disabled) { border-color: var(--gold); background: #FFFDE7; }
+  .copt.correct { border-color: var(--gruen); background: #E8F5E9; color: #1B5E20; }
+  .copt.wrong   { border-color: var(--coral); background: #FFEBEE; color: #B71C1C; }
+
+  /* ── QUIZ ── */
+  .quiz-card { background: var(--card); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); margin-bottom: 20px; }
+  .quiz-q-num { font-size: 0.85rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+  .quiz-question { font-family: 'Fredoka One', cursive; font-size: 1.3rem; color: var(--schwarz); margin-bottom: 20px; }
+  .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .qopt { background: #FAFAFA; border: 3px solid #E0D9C8; border-radius: 14px; padding: 14px; font-weight: 700; font-size: 0.95rem; cursor: pointer; text-align: center; transition: all 0.2s; }
+  .qopt:hover:not(:disabled) { border-color: var(--gold); background: #FFFDE7; }
+  .qopt.correct { border-color: var(--gruen); background: #E8F5E9; color: #1B5E20; }
+  .qopt.wrong   { border-color: var(--coral); background: #FFEBEE; color: #B71C1C; }
+  .quiz-progress-bar { height: 10px; background: #E0D9C8; border-radius: 5px; overflow: hidden; margin-bottom: 24px; }
+  .quiz-progress-fill { height: 100%; background: linear-gradient(90deg, var(--rot), var(--gold)); border-radius: 5px; transition: width 0.4s; }
+
+  /* ── RESULTS ── */
+  .results-panel { text-align: center; padding: 32px 20px; }
+  .medal { font-size: 6rem; animation: popIn 0.6s cubic-bezier(0.34,1.56,0.64,1); }
+  @keyframes popIn { from{transform:scale(0) rotate(-20deg)} to{transform:scale(1) rotate(0)} }
+  .result-score  { font-family: 'Fredoka One', cursive; font-size: 4rem; color: var(--schwarz); margin: 8px 0; }
+  .result-label  { font-size: 1.2rem; font-weight: 700; margin-bottom: 16px; }
+  .result-level  { display: inline-block; padding: 8px 24px; border-radius: 50px; font-family: 'Fredoka One', cursive; font-size: 1.4rem; margin-bottom: 20px; }
+  .level-bronze  { background: linear-gradient(135deg, #CD7F32, #A0522D); color: #fff; }
+  .level-silver  { background: linear-gradient(135deg, #C0C0C0, #9E9E9E); color: #fff; }
+  .level-gold    { background: linear-gradient(135deg, var(--gold), #E5A800); color: var(--schwarz); }
+  .xp-gain { background: var(--schwarz); color: var(--gold); border-radius: var(--radius); padding: 20px 24px; margin: 20px 0; font-family: 'Fredoka One', cursive; font-size: 1.5rem; }
+  .badges-earned { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 16px 0; }
+  .badge-item { background: var(--card); border-radius: var(--radius); padding: 14px 18px; text-align: center; box-shadow: var(--shadow); min-width: 100px; animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1); }
+  .badge-item .b-icon { font-size: 2rem; }
+  .badge-item .b-name { font-size: 0.75rem; font-weight: 700; color: var(--schwarz); margin-top: 4px; }
+
+  /* ── ARTIKEL LEGEND ── */
+  .artikel-legend {
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .al-pill {
+    border-radius: 50px; padding: 6px 16px; font-weight: 800; font-size: 0.85rem;
+  }
+  .al-der { background: #E3F2FD; color: var(--blau); border: 2px solid var(--blau); }
+  .al-die { background: #FCE4EC; color: #AD1457; border: 2px solid #AD1457; }
+  .al-das { background: #E8F5E9; color: var(--gruen); border: 2px solid var(--gruen); }
+
+  /* ── MODAL ── */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; z-index: 999; backdrop-filter: blur(4px); display: none; }
+  .modal-overlay.show { display: flex; }
+  .modal-box { background: #fff; border-radius: 24px; padding: 32px; max-width: 360px; width: 90%; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.25); animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1); border-top: 6px solid var(--gold); }
+  .modal-icon  { font-size: 3.5rem; margin-bottom: 12px; }
+  .modal-title { font-family: 'Fredoka One', cursive; font-size: 1.6rem; color: var(--schwarz); margin-bottom: 8px; }
+  .modal-text  { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+
+  .confetti-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1000; }
+  .confetti-piece { position: absolute; width: 10px; height: 10px; animation: confettiFall linear forwards; }
+  @keyframes confettiFall { 0%{transform:translateY(-20px) rotate(0deg);opacity:1} 100%{transform:translateY(100vh) rotate(720deg);opacity:0} }
+
+  .center    { text-align: center; }
+  .mt16      { margin-top: 16px; }
+  .mt24      { margin-top: 24px; }
+  .mt32      { margin-top: 32px; }
+  .flex-center { display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .hidden    { display: none !important; }
+
+  @media (max-width: 600px) {
+    .options-grid { grid-template-columns: 1fr; }
+    .quiz-options { grid-template-columns: 1fr; }
+    .section-title { font-size: 1.5rem; }
+    .vocab-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+  }
+</style>
+</head>
+<body>
+
+<div class="confetti-container" id="confetti"></div>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <div class="modal-icon"  id="modalIcon">🎉</div>
+    <div class="modal-title" id="modalTitle">Sehr gut!</div>
+    <div class="modal-text"  id="modalText">Du hast eine neue Medaille gewonnen!</div>
+    <button class="btn btn-gold" onclick="closeModal()">Super!</button>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="app-header">
+  <div class="header-inner">
+    <div>
+      <div class="logo">Ruta360<span>Kids</span> 🌎</div>
+      <span class="de-badge">🇩🇪 Deutsch · 8–10 Jahre · A1</span>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill"><span>⚡</span><span id="xpDisplay">0 XP</span></div>
+      <div class="stat-pill"><span>🪙</span><span id="coinsDisplay">0</span></div>
+      <div class="stat-pill"><span>🔥</span><span id="streakDisplay">1</span></div>
+    </div>
+  </div>
+  <!-- Bandera alemana como barra de progreso -->
+  <div class="progress-strip">
+    <div class="ps-black"></div>
+    <div class="ps-red"></div>
+    <div class="ps-gold"><div class="progress-fill-gold" id="lessonProgress"></div></div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav-tabs">
+  <button class="tab-btn active" data-section="vocab"     onclick="goSection('vocab',this)">📚 Wörterbuch</button>
+  <button class="tab-btn"        data-section="flash"     onclick="goSection('flash',this)">🃏 Lernkarten</button>
+  <button class="tab-btn"        data-section="match"     onclick="goSection('match',this)">🎯 Zuordnung</button>
+  <button class="tab-btn"        data-section="listen"    onclick="goSection('listen',this)">👂 Hören</button>
+  <button class="tab-btn"        data-section="fill"      onclick="goSection('fill',this)">✏️ Ergänzen</button>
+  <button class="tab-btn"        data-section="order"     onclick="goSection('order',this)">🔀 Ordnen</button>
+  <button class="tab-btn"        data-section="dialogue"  onclick="goSection('dialogue',this)">💬 Dialoge</button>
+  <button class="tab-btn"        data-section="challenge" onclick="goSection('challenge',this)">✈️ Reise</button>
+  <button class="tab-btn"        data-section="quiz"      onclick="goSection('quiz',this)">🏆 Quiz</button>
+  <button class="tab-btn"        data-section="results"   onclick="goSection('results',this)">🎖️ Ergebnis</button>
+</nav>
+
+<main class="main">
+
+<!-- ═══ S1: WÖRTERBUCH ═══ -->
+<section id="vocab" class="section-panel active">
+  <div class="section-header">
+    <div class="section-icon">📚</div>
+    <div class="section-title">Tiere – Los Animales</div>
+    <div class="section-subtitle">Tippe auf eine Karte, um die Aussprache zu hören</div>
+    <span class="de-badge-inline">🇩🇪 Deutsch · ¡Atención al artículo!</span>
+  </div>
+  <div class="grammar-box">
+    💡 <strong>¡La regla más importante del alemán!</strong><br>
+    En alemán cada sustantivo tiene un artículo diferente:<br>
+    <span class="der">der</span> = masculino (azul) &nbsp;·&nbsp;
+    <span class="die">die</span> = femenino (rosa) &nbsp;·&nbsp;
+    <span class="das">das</span> = neutro (verde)<br>
+    <em>¡Debes aprender la palabra junto con su artículo siempre!</em>
+  </div>
+  <div class="artikel-legend">
+    <span class="al-pill al-der">der – masculino</span>
+    <span class="al-pill al-die">die – femenino</span>
+    <span class="al-pill al-das">das – neutro</span>
+  </div>
+  <div class="vocab-grid" id="vocabGrid"></div>
+  <div class="center mt32">
+    <button class="btn btn-schwarz btn-lg" onclick="completeSection('vocab','flash')">Weiter zu Lernkarten →</button>
+  </div>
+</section>
+
+<!-- ═══ S2: LERNKARTEN ═══ -->
+<section id="flash" class="section-panel">
+  <div class="section-header">
+    <div class="section-icon">🃏</div>
+    <div class="section-title">Lernkarten</div>
+    <div class="section-subtitle">Tippe auf die Karte, um sie umzudrehen · Höre die Aussprache</div>
+  </div>
+  <div class="fc-nav">
+    <button class="btn btn-outline btn-sm" onclick="prevCard()">← Zurück</button>
+    <span class="fc-count" id="fcCount">1 / 15</span>
+    <button class="btn btn-schwarz btn-sm" onclick="nextCard()">Weiter →</button>
+  </div>
+  <div class="fc-wrapper">
+    <div class="flashcard" id="flashcard" onclick="flipCard()">
+      <div class="fc-face fc-front">
+        <div class="fc-emoji" id="fcEmoji">🐶</div>
+        <div class="fc-hint">Tippe, um das Wort zu sehen</div>
+      </div>
+      <div class="fc-face fc-back">
+        <div class="fc-word"   id="fcWord">Hund</div>
+        <div class="fc-artikel der" id="fcArtikel">der – masculino</div>
+        <div class="fc-pron"   id="fcPron">/hʊnt/</div>
+        <div class="fc-trans"  id="fcTrans">🇪🇸 El perro</div>
+      </div>
+    </div>
+  </div>
+  <div class="fc-dots" id="fcDots"></div>
+  <div class="center mt24">
+    <button class="btn btn-gold btn-lg" onclick="completeSection('flash','match')">Ich kann sie! → Zuordnung 🎯</button>
+  </div>
+</section>
+
+<!-- ═══ S3: ZUORDNUNG ═══ -->
+<section id="match" class="section-panel">
+  <div class="section-header">
+    <div class="section-icon">🎯</div>
+    <div class="section-title">Zuordnungsspiel</div>
+    <div class="section-subtitle">Verbinde das Emoji mit dem deutschen Wort</div>
+  </div>
+  <div class="match-score-bar">
+    <span style="font-weight:700">Paare gefunden: <span id="matchPairs">0</span>/15</span>
+    <span style="color:var(--gold);font-weight:700">⭐ <span id="matchScore">0</span> Pkt</span>
+  </div>
+  <div class="match-grid">
+    <div class="match-col" id="matchEmojis"></div>
+    <div class="match-col" id="matchWords"></div>
+  </div>
+  <div class="center mt24 hidden" id="matchComplete">
+    <div style="font-family:'Fredoka One',cursive;font-size:1.4rem;color:var(--gruen);margin-bottom:16px">🎉 Ausgezeichnet! Zuordnung abgeschlossen!</div>
+    <button class="btn btn-gold btn-lg" onclick="completeSection('match','listen')">Weiter zu Hören → 👂</button>
+  </div>
+</section>
+
+<!-- ═══ S4: HÖREN ═══ -->
+<section id="listen" class="section-panel">
+  <div class="section-header">
+    <div class="section-icon">👂</div>
+    <div class="section-title">Hören & Wählen</div>
+    <div class="section-subtitle">Lies den deutschen Satz und wähle die richtige Übersetzung</div>
+  </div>
+  <div id="listenContainer"></div>
+</section>
+
+<!-- ═══ S5: ERGÄNZEN ═══ -->
+<section id="fill" class="section-panel">
+  <div class="section-header">
+    <div class="section-icon">✏️</div>
+    <div class="section-title">Ergänze den Satz</div>
+    <div class="section-subtitle">Wähle das richtige Wort für die Lücke</div>
+  </div>
+  <div id="fillContainer"></div>
+</section>
+
+<!-- ═══ S6: ORDNEN ═══ -->
+<section id="order" class="section-panel">
+  <div class="section-header">
+    <div class="section-icon">🔀</div>
+    <div class="section-title">Ordne den Satz</div>
+    <div class="section-subtitle">Tippe die Wörter in der richtigen Reihenfolge</div>
+  </div>
+  <div id="orderContainer"></div>
+</section>
+
+<!-- ═══ S7: DIALOGE ═══ -->
+<section id="dialogue" class="section-panel">
+  <div class="section-header">
+    <div class="section-icon">💬</div>
+    <div class="section-title">Echte Gespräche</div>
+    <div class="section-subtitle">Reisedialoge mit Tieren – Kinderniveau</div>
+  </div>
+  <div class="dialogue-tabs" id="dialogueTabs"></div>
+  <div id="dialogueContent"></div>
+  <div class="center mt24">
+    <button class="btn btn-rot btn-lg" onclick="completeSection('dialogue','challenge')">Fertig! → Reise-Challenge ✈️</button>
+  </div>
+</section>
+
+<!-- ═══ S8: REISE-CHALLENGE ═══ -->
+<section id="challenge" class="section-panel">
+  <div class="section-header">
+    <div class="section-icon">✈️</div>
+    <div class="section-title">Reise-Challenge</div>
+    <div class="section-subtitle">Nutze dein Deutsch in echten Situationen!</div>
+  </div>
+  <div id="challengeContainer"></div>
+</section>
+
+<!-- ═══ S9: QUIZ ═══ -->
+<section id="quiz" class="section-panel">
+  <div class="section-header">
+    <div class="section-icon">🏆</div>
+    <div class="section-title">Abschlussquiz</div>
+    <div class="section-subtitle">20 Fragen · +5 Punkte pro richtige Antwort</div>
+  </div>
+  <div id="quizContainer"></div>
+</section>
+
+<!-- ═══ S10: ERGEBNIS ═══ -->
+<section id="results" class="section-panel">
+  <div id="resultsContainer"></div>
+</section>
+
+</main>
+
+<script>
+// ═══════════════════════════════════════
+// DATA – 15 Tiere
+// ═══════════════════════════════════════
+const tiere = [
+  { word:"Hund",      artikel:"der", genus:"masculino", pron:"/hʊnt/",       trans:"El perro",      emoji:"🐶", plain:"hund" },
+  { word:"Katze",     artikel:"die", genus:"femenino",  pron:"/ˈkatsə/",     trans:"El gato",       emoji:"🐱", plain:"katze" },
+  { word:"Vogel",     artikel:"der", genus:"masculino", pron:"/ˈfoːɡl̩/",    trans:"El pájaro",     emoji:"🐦", plain:"vogel" },
+  { word:"Fisch",     artikel:"der", genus:"masculino", pron:"/fɪʃ/",        trans:"El pez",        emoji:"🐟", plain:"fisch" },
+  { word:"Pferd",     artikel:"das", genus:"neutro",    pron:"/pfɛʁt/",      trans:"El caballo",    emoji:"🐴", plain:"pferd" },
+  { word:"Elefant",   artikel:"der", genus:"masculino", pron:"/ˌeləˈfant/",  trans:"El elefante",   emoji:"🐘", plain:"elefant" },
+  { word:"Löwe",      artikel:"der", genus:"masculino", pron:"/ˈløːvə/",     trans:"El león",       emoji:"🦁", plain:"löwe" },
+  { word:"Tiger",     artikel:"der", genus:"masculino", pron:"/ˈtiːɡɐ/",     trans:"El tigre",      emoji:"🐯", plain:"tiger" },
+  { word:"Affe",      artikel:"der", genus:"masculino", pron:"/ˈafə/",       trans:"El mono",       emoji:"🐒", plain:"affe" },
+  { word:"Hase",      artikel:"der", genus:"masculino", pron:"/ˈhaːzə/",     trans:"El conejo",     emoji:"🐰", plain:"hase" },
+  { word:"Schlange",  artikel:"die", genus:"femenino",  pron:"/ˈʃlaŋə/",     trans:"La serpiente",  emoji:"🐍", plain:"schlange" },
+  { word:"Schildkröte",artikel:"die",genus:"femenino",  pron:"/ˈʃɪltkʁøːtə/",trans:"La tortuga",   emoji:"🐢", plain:"schildkröte" },
+  { word:"Frosch",    artikel:"der", genus:"masculino", pron:"/fʁɔʃ/",       trans:"La rana",       emoji:"🐸", plain:"frosch" },
+  { word:"Bär",       artikel:"der", genus:"masculino", pron:"/bɛːɐ̯/",      trans:"El oso",        emoji:"🐻", plain:"bär" },
+  { word:"Giraffe",   artikel:"die", genus:"femenino",  pron:"/ɡiˈʁafə/",   trans:"La jirafa",     emoji:"🦒", plain:"giraffe" },
+];
+
+// ═══════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════
+let state = { xp:0, coins:0, streak:1, completedSections:[] };
+
+// ═══════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════
+function speak(text) {
+  if ('speechSynthesis' in window) {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'de-DE'; u.rate = 0.80;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  }
+}
+function addXP(n)    { state.xp += n;     document.getElementById('xpDisplay').textContent = state.xp + ' XP'; }
+function addCoins(n) { state.coins += n;  document.getElementById('coinsDisplay').textContent = state.coins; }
+function shuffle(arr){ return [...arr].sort(() => Math.random() - 0.5); }
+function updateProgress() {
+  const pct = Math.round((state.completedSections.length / 9) * 100);
+  document.getElementById('lessonProgress').style.width = pct + '%';
+}
+function showModal(icon, title, text) {
+  document.getElementById('modalIcon').textContent  = icon;
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalText').textContent  = text;
+  document.getElementById('modal').classList.add('show');
+}
+function closeModal() { document.getElementById('modal').classList.remove('show'); }
+function confettiEffect() {
+  const c = document.getElementById('confetti'); c.innerHTML = '';
+  const cols = ['#FFCC00','#DD0000','#1A1A1A','#2E7D32','#1565C0'];
+  for (let i = 0; i < 60; i++) {
+    const d = document.createElement('div');
+    d.className = 'confetti-piece';
+    d.style.left = Math.random()*100+'vw';
+    d.style.background = cols[Math.floor(Math.random()*cols.length)];
+    d.style.borderRadius = Math.random()>.5?'50%':'0';
+    d.style.animationDuration = (1.5+Math.random()*2)+'s';
+    d.style.animationDelay   = Math.random()*0.8+'s';
+    c.appendChild(d);
+    setTimeout(()=>d.remove(), 4000);
+  }
+}
+function goSection(id, btn) {
+  document.querySelectorAll('.section-panel').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  window.scrollTo(0,0);
+}
+function completeSection(from, next) {
+  if (!state.completedSections.includes(from)) {
+    state.completedSections.push(from);
+    addXP(50); addCoins(10);
+    document.querySelector(`[data-section="${from}"]`).classList.add('done');
+    updateProgress();
+  }
+  goSection(next, document.querySelector(`[data-section="${next}"]`));
+}
+
+// ═══════════════════════════════════════
+// S1 – WÖRTERBUCH
+// ═══════════════════════════════════════
+function buildVocab() {
+  const grid = document.getElementById('vocabGrid');
+  tiere.forEach(t => {
+    const card = document.createElement('div');
+    card.className = `vocab-card ${t.artikel}`;
+    card.innerHTML = `<div class="emoji">${t.emoji}</div>
+      <div class="word">${t.artikel} ${t.word}</div>
+      <div class="artikel">${t.artikel} – ${t.genus}</div>
+      <div class="pron">${t.pron}</div>
+      <div class="trans">${t.trans}</div>`;
+    card.onclick = () => speak(t.artikel + ' ' + t.word);
+    grid.appendChild(card);
+  });
+}
+
+// ═══════════════════════════════════════
+// S2 – LERNKARTEN
+// ═══════════════════════════════════════
+let fcIndex = 0, fcSeen = new Set();
+function buildFlashcards() {
+  const dots = document.getElementById('fcDots');
+  tiere.forEach((_,i) => {
+    const d = document.createElement('div');
+    d.className = 'fc-dot'+(i===0?' active':'');
+    d.onclick = () => setCard(i);
+    dots.appendChild(d);
+  });
+  setCard(0);
+}
+function setCard(i) {
+  fcIndex = i;
+  const t = tiere[i];
+  document.getElementById('fcEmoji').textContent   = t.emoji;
+  document.getElementById('fcWord').textContent    = t.word;
+  const artEl = document.getElementById('fcArtikel');
+  artEl.textContent  = t.artikel + ' – ' + t.genus;
+  artEl.className    = 'fc-artikel ' + t.artikel;
+  document.getElementById('fcPron').textContent    = t.pron;
+  document.getElementById('fcTrans').textContent   = '🇪🇸 ' + t.trans;
+  document.getElementById('fcCount').textContent   = (i+1)+' / '+tiere.length;
+  document.getElementById('flashcard').classList.remove('flipped');
+  document.querySelectorAll('.fc-dot').forEach((d,j) => {
+    d.classList.toggle('active', j===i);
+    d.classList.toggle('seen',  fcSeen.has(j) && j!==i);
+  });
+}
+function flipCard() {
+  const fc = document.getElementById('flashcard');
+  fc.classList.toggle('flipped');
+  if (fc.classList.contains('flipped')) {
+    fcSeen.add(fcIndex);
+    speak(tiere[fcIndex].artikel + ' ' + tiere[fcIndex].word);
+    addXP(2);
+  }
+}
+function nextCard() { setCard((fcIndex+1)%tiere.length); }
+function prevCard() { setCard((fcIndex-1+tiere.length)%tiere.length); }
+
+// ═══════════════════════════════════════
+// S3 – ZUORDNUNG
+// ═══════════════════════════════════════
+let matchSelected=null, matchPairsFound=0, matchScoreVal=0;
+function buildMatch() {
+  const sE=shuffle(tiere), sW=shuffle(tiere);
+  const ec=document.getElementById('matchEmojis'), wc=document.getElementById('matchWords');
+  sE.forEach(t=>{
+    const el=document.createElement('div');
+    el.className='match-item'; el.textContent=t.emoji+' '+t.trans;
+    el.dataset.key=t.plain; el.dataset.type='emoji';
+    el.onclick=()=>matchClick(el); ec.appendChild(el);
+  });
+  sW.forEach(t=>{
+    const el=document.createElement('div');
+    el.className='match-item'; el.textContent=t.artikel+' '+t.word;
+    el.dataset.key=t.plain; el.dataset.type='word';
+    el.onclick=()=>matchClick(el); wc.appendChild(el);
+  });
+}
+function matchClick(el) {
+  if (el.classList.contains('matched')||el.classList.contains('wrong')) return;
+  if (!matchSelected) { matchSelected=el; el.classList.add('selected'); }
+  else {
+    if (matchSelected===el) { el.classList.remove('selected'); matchSelected=null; return; }
+    if (matchSelected.dataset.type===el.dataset.type) { matchSelected.classList.remove('selected'); matchSelected=el; el.classList.add('selected'); return; }
+    if (matchSelected.dataset.key===el.dataset.key) {
+      matchSelected.classList.remove('selected'); matchSelected.classList.add('matched'); el.classList.add('matched');
+      matchSelected=null; matchPairsFound++; matchScoreVal+=10;
+      addXP(10); addCoins(2);
+      document.getElementById('matchPairs').textContent=matchPairsFound;
+      document.getElementById('matchScore').textContent=matchScoreVal;
+      speak(el.dataset.key);
+      if (matchPairsFound===tiere.length) {
+        document.getElementById('matchComplete').classList.remove('hidden');
+        confettiEffect(); showModal('🎯','Ausgezeichnet!','Zuordnung abgeschlossen! +50 XP'); addXP(50);
+      }
+    } else {
+      matchSelected.classList.add('wrong'); el.classList.add('wrong');
+      const a=matchSelected, b=el;
+      setTimeout(()=>{ a.classList.remove('wrong','selected'); b.classList.remove('wrong'); }, 700);
+      matchSelected=null;
+    }
+  }
+}
+
+// ═══════════════════════════════════════
+// S4 – HÖREN & WÄHLEN
+// ═══════════════════════════════════════
+const listenQs = [
+  { phrase:"Ich habe einen Hund zu Hause.", emoji:"🐶", correct:"Tengo un perro en casa.", options:["Tengo un perro en casa.","Tengo un gato aquí.","Me gustan los tigres."], explain:"'Ich habe' = Yo tengo. 'Einen Hund' = un perro (acusativo masculino). 'Zu Hause' = en casa." },
+  { phrase:"Die Katze sitzt auf dem Tisch.", emoji:"🐱", correct:"El gato está sentado en la mesa.", options:["El gato está sentado en la mesa.","El conejo come zanahoria.","El pájaro vuela lejos."], explain:"'Sitzt' = está sentado. 'Auf dem Tisch' = encima de la mesa. 'Die Katze' = el gato (femenino en alemán)." },
+  { phrase:"Schau mal, der Elefant ist riesig!", emoji:"🐘", correct:"¡Mira, el elefante es enorme!", options:["¡Mira, el elefante es enorme!","El tigre es muy rápido.","El mono salta mucho."], explain:"'Schau mal' = ¡Mira! 'Riesig' = enorme/gigante. 'Der Elefant' = el elefante (masculino)." },
+  { phrase:"Es gibt zwei Vögel auf dem Baum.", emoji:"🐦", correct:"Hay dos pájaros en el árbol.", options:["Hay dos pájaros en el árbol.","El oso duerme en la cueva.","La rana salta al lago."], explain:"'Es gibt' = hay. 'Zwei Vögel' = dos pájaros (plural de Vogel). 'Auf dem Baum' = en el árbol." },
+  { phrase:"Mein Hase ist weiß und flauschig.", emoji:"🐰", correct:"Mi conejo es blanco y esponjoso.", options:["Mi conejo es blanco y esponjoso.","El caballo es muy rápido.","La tortuga camina despacio."], explain:"'Flauschig' = esponjoso/suave. 'Weiß' = blanco. 'Mein' = mi (posesivo masculino en alemán)." },
+  { phrase:"Der Löwe schläft im Dschungel.", emoji:"🦁", correct:"El león duerme en la selva.", options:["El pez nada en el mar.","El mono come bananas.","El león duerme en la selva."], explain:"'Schläft' = duerme (3ª persona). 'Im Dschungel' = en la selva. 'Im' = in dem (contracción)." },
+  { phrase:"Magst du Frösche?", emoji:"🐸", correct:"¿Te gustan las ranas?", options:["¿Cuántos peces hay?","¿Te gustan las ranas?","¿Dónde está la jirafa?"], explain:"'Magst du?' = ¿Te gusta/gustan? 'Frösche' = ranas (plural de Frosch)." },
+  { phrase:"Die Giraffe hat einen langen Hals.", emoji:"🦒", correct:"La jirafa tiene un cuello largo.", options:["La jirafa tiene un cuello largo.","El oso tiene garras grandes.","El mono come bananas."], explain:"'Hat einen langen Hals' = tiene un cuello largo. 'Hals' = cuello/garganta. 'Einen' = acusativo masculino." },
+  { phrase:"Tiger sind schnell und stark.", emoji:"🐯", correct:"Los tigres son rápidos y fuertes.", options:["Los tigres son rápidos y fuertes.","Los peces son silenciosos.","Los conejos son lentos."], explain:"'Schnell und stark' = rápidos y fuertes. 'Tiger' no cambia en plural (igual que en singular)." },
+  { phrase:"Ich habe einen Fisch als Haustier.", emoji:"🐟", correct:"Tengo un pez de mascota.", options:["Quiero un caballo nuevo.","El oso come miel.","Tengo un pez de mascota."], explain:"'Als Haustier' = como mascota. 'Ich habe' = yo tengo. 'Einen Fisch' = un pez (acusativo masculino)." },
+];
+let listenIndex=0, listenScore=0;
+function buildListen() { showListenQ(0); }
+function showListenQ(i) {
+  const c=document.getElementById('listenContainer');
+  if (i>=listenQs.length) {
+    c.innerHTML=`<div class="listen-card center">
+      <div style="font-size:3rem">🎉</div>
+      <div style="font-family:'Fredoka One',cursive;font-size:1.6rem;color:var(--schwarz);margin:12px 0">Abschnitt abgeschlossen!</div>
+      <div style="color:var(--muted);margin-bottom:20px">Du hast ${listenScore}/${listenQs.length*10} Punkte</div>
+      <button class="btn btn-schwarz btn-lg" onclick="completeSection('listen','fill')">Weiter zu Ergänzen → ✏️</button>
+    </div>`; return;
+  }
+  const q=listenQs[i];
+  const optsHTML=q.options.map((o,j)=>`
+    <button class="option-btn" onclick="checkListen(this,'${o.replace(/'/g,"\\'")}','${q.correct.replace(/'/g,"\\'")}',${i})">
+      ${'ABCDE'[j]}) ${o}
+    </button>`).join('');
+  c.innerHTML=`
+    <div class="q-progress">Frage ${i+1} von ${listenQs.length} · Punkte: ${listenScore}</div>
+    <div class="listen-card">
+      <div style="font-size:3rem;text-align:center">${q.emoji}</div>
+      <button class="listen-btn" onclick="speak('${q.phrase.replace(/'/g,"\\'")}')">🔊</button>
+      <div class="listen-phrase">"${q.phrase}"</div>
+      <div style="font-size:0.85rem;color:var(--muted);text-align:center;margin-bottom:16px">¿Cuál es la traducción correcta al español?</div>
+      <div class="options-grid">${optsHTML}</div>
+      <div class="feedback-box" id="listenFB"></div>
+    </div>`;
+  speak(q.phrase);
+}
+function checkListen(btn,selected,correct,idx) {
+  btn.closest('.listen-card').querySelectorAll('.option-btn').forEach(b=>b.disabled=true);
+  const fb=document.getElementById('listenFB');
+  if (selected===correct) {
+    btn.classList.add('correct'); listenScore+=10; addXP(10); addCoins(2);
+    fb.className='feedback-box ok show';
+    fb.innerHTML=`✅ Richtig! +10 Punkte<br><small>${listenQs[idx].explain}</small>`;
+  } else {
+    btn.classList.add('wrong');
+    btn.closest('.listen-card').querySelectorAll('.option-btn').forEach(b=>{ if(b.textContent.includes(correct)) b.classList.add('correct'); });
+    fb.className='feedback-box fail show';
+    fb.innerHTML=`❌ Richtige Antwort: "${correct}"<br><small>${listenQs[idx].explain}</small>`;
+  }
+  fb.innerHTML += `<div class="next-btn-wrap"><button class="btn btn-gold btn-sm" onclick="showListenQ(${idx+1})">Weiter →</button></div>`;
+}
+
+// ═══════════════════════════════════════
+// S5 – ERGÄNZEN
+// ═══════════════════════════════════════
+const fillQs = [
+  { sentence:"Ich ____ einen Hund.", blank:"habe", options:["habe","hat","bin"], explain:"Con 'ich' usamos 'habe'. Ich habe = Yo tengo. Con er/sie/es usamos 'hat'." },
+  { sentence:"Sie ____ eine Katze.", blank:"hat", options:["habe","hat","ist"], explain:"Con 'sie' (ella) usamos 'hat'. Sie hat = Ella tiene. Atención: 'sie' puede ser ella o ellas." },
+  { sentence:"Der Elefant ist sehr ____.", blank:"groß", options:["groß","klein","schnell"], explain:"'Groß' = grande. Los elefantes son grandes. Nota: groß tiene la ß (eszett) característica del alemán." },
+  { sentence:"Ein Vogel kann ____.", blank:"fliegen", options:["fliegen","schwimmen","laufen"], explain:"'Fliegen' = volar. Los pájaros vuelan. En alemán el infinitivo va al FINAL de la oración." },
+  { sentence:"Der Tiger ist schnell und ____.", blank:"stark", options:["stark","langsam","leise"], explain:"'Stark' = fuerte. Los tigres son fuertes. 'Schnell' = rápido. 'Langsam' = lento." },
+  { sentence:"Ich ____ Löwen im Zoo.", blank:"sehe", options:["sehe","esse","schlafe"], explain:"'Sehe' = veo (1ª persona). 'Im Zoo' = en el zoológico. 'Im' = in dem (contracción)." },
+  { sentence:"Der Hase ____ Karotten.", blank:"frisst", options:["frisst","trinkt","läuft"], explain:"'Frisst' = come (para animales). Para personas se usa 'isst'. Los conejos comen zanahorias." },
+  { sentence:"____ zwei Affen auf dem Baum.", blank:"Es gibt", options:["Es gibt","Ich bin","Sie hat"], explain:"'Es gibt' = hay (existencia). Equivale a 'there are' en inglés. Es gibt + acusativo." },
+  { sentence:"Der Fisch ____ im Wasser.", blank:"schwimmt", options:["fliegt","schwimmt","läuft"], explain:"'Schwimmt' = nada (3ª persona). Los peces nadan. 'Im Wasser' = en el agua." },
+  { sentence:"Ist das eine Schlange ____ ein Frosch?", blank:"oder", options:["oder","und","aber"], explain:"'Oder' = o (conector de elección). 'Und' = y. 'Aber' = pero. Schlange oder Frosch?" },
+  { sentence:"Bären ____ im Winter.", blank:"schlafen", options:["schlafen","essen","fliegen"], explain:"'Schlafen' = dormir (plural). Los osos hibernan. 'Im Winter' = en invierno." },
+  { sentence:"Die Giraffe hat einen ____ Hals.", blank:"langen", options:["kurzen","langen","dicken"], explain:"'Langen' = largo (adjetivo declinado en acusativo masculino). En alemán los adjetivos cambian según el caso." },
+  { sentence:"Mein Hund ____ sehr schnell.", blank:"läuft", options:["läuft","schwimmt","fliegt"], explain:"'Läuft' = corre (3ª persona). Es la forma cambiada de 'laufen'. Mein Hund läuft = Mi perro corre." },
+  { sentence:"Löwen ____ in Afrika.", blank:"leben", options:["leben","schlafen","fliegen"], explain:"'Leben' = vivir (plural). Los leones viven en África. 'In Afrika' = en África (sin artículo)." },
+  { sentence:"Die Schildkröte ist sehr ____.", blank:"langsam", options:["langsam","schnell","laut"], explain:"'Langsam' = lento. Las tortugas son lentas. 'Laut' = ruidoso. 'Schnell' = rápido." },
+];
+let fillScore=0;
+function buildFill() { showFillQ(0); }
+function showFillQ(i) {
+  const c=document.getElementById('fillContainer');
+  if (i>=fillQs.length) {
+    c.innerHTML=`<div class="fill-card center">
+      <div style="font-size:3rem">✨</div>
+      <div style="font-family:'Fredoka One',cursive;font-size:1.6rem;color:var(--schwarz);margin:12px 0">Abschnitt abgeschlossen!</div>
+      <div style="color:var(--muted);margin-bottom:20px">Du hast ${fillScore}/${fillQs.length*10} Punkte</div>
+      <button class="btn btn-rot btn-lg" onclick="completeSection('fill','order')">Weiter zu Ordnen → 🔀</button>
+    </div>`; return;
+  }
+  const q=fillQs[i];
+  const parts=q.sentence.split('____');
+  const optsHTML=q.options.map(o=>`<button class="fill-opt" onclick="checkFill(this,'${o.replace(/'/g,"\\'")}','${q.blank.replace(/'/g,"\\'")}',${i})">${o}</button>`).join('');
+  c.innerHTML=`
+    <div class="q-progress">Satz ${i+1} von ${fillQs.length} · Punkte: ${fillScore}</div>
+    <div class="fill-card">
+      <div class="fill-sentence">${parts[0]}<span class="fill-blank" id="fillBlank">_____</span>${parts[1]||''}</div>
+      <div class="fill-options">${optsHTML}</div>
+      <div class="feedback-box" id="fillFB"></div>
+      <div class="explain-box"  id="fillExp"></div>
+    </div>`;
+}
+function checkFill(btn,selected,correct,idx) {
+  btn.closest('.fill-card').querySelectorAll('.fill-opt').forEach(b=>b.disabled=true);
+  document.getElementById('fillBlank').textContent=selected;
+  const fb=document.getElementById('fillFB'), exp=document.getElementById('fillExp');
+  exp.textContent='💡 '+fillQs[idx].explain; exp.classList.add('show');
+  if (selected===correct) {
+    btn.classList.add('correct'); document.getElementById('fillBlank').style.color='var(--gruen)';
+    fillScore+=10; addXP(10); addCoins(2);
+    fb.className='feedback-box ok show'; fb.innerHTML='✅ Richtig! +10 Punkte';
+  } else {
+    btn.classList.add('wrong'); document.getElementById('fillBlank').style.color='var(--coral)';
+    btn.closest('.fill-card').querySelectorAll('.fill-opt').forEach(b=>{ if(b.textContent===correct) b.classList.add('correct'); });
+    fb.className='feedback-box fail show'; fb.innerHTML=`❌ Die Antwort war: <strong>${correct}</strong>`;
+  }
+  fb.innerHTML += `<div class="next-btn-wrap"><button class="btn btn-gold btn-sm" onclick="showFillQ(${idx+1})">Weiter →</button></div>`;
+}
+
+// ═══════════════════════════════════════
+// S6 – ORDNEN
+// ═══════════════════════════════════════
+const orderQs = [
+  { words:["der","Zoo","ist","wo"], answer:"Wo ist der Zoo?", tip:"Las preguntas en alemán: Fragewort (Wo) + Verb (ist) + Subjekt. El verbo va en 2ª posición." },
+  { words:["habe","einen","ich","Hund"], answer:"Ich habe einen Hund.", tip:"Orden básico: Sujeto (Ich) + Verbo (habe) + Objekt (einen Hund). Verbo siempre en 2ª posición." },
+  { words:["ist","riesig","der","Elefant"], answer:"Der Elefant ist riesig.", tip:"Sujeto + ist (ser/estar) + adjetivo. Der Elefant ist riesig = El elefante es enorme." },
+  { words:["im","gibt","Tiere","es","Zoo"], answer:"Es gibt Tiere im Zoo.", tip:"'Es gibt' = hay. Siempre al inicio. Es gibt + sustantivo. Im Zoo = in dem Zoo." },
+  { words:["Fisch","schwimmen","ein","kann"], answer:"Ein Fisch kann schwimmen.", tip:"Con 'können' (poder): Sujeto + kann + verbo INFINITIVO AL FINAL. ¡El infinitivo va al final!" },
+  { words:["läuft","Hund","mein","schnell"], answer:"Mein Hund läuft schnell.", tip:"'Schnell' como adverbio va después del verbo. Mein Hund läuft schnell." },
+  { words:["Löwen","es","Afrika","gibt","in"], answer:"Es gibt Löwen in Afrika.", tip:"'Es gibt' = hay. Löwen = leones (plural). In Afrika = en África (sin artículo en alemán)." },
+  { words:["du","einen","kannst","Vogel","sehen"], answer:"Kannst du einen Vogel sehen?", tip:"Preguntas con 'können': Verb (Kannst) + Subjekt (du) + Objekt + Infinitiv al final." },
+  { words:["frisst","Affe","Banane","der","eine"], answer:"Der Affe frisst eine Banane.", tip:"Sujeto (Der Affe) + Verb (frisst) + Objekt (eine Banane). Verbo siempre en 2ª posición." },
+  { words:["ist","die","sehr","Schildkröte","langsam"], answer:"Die Schildkröte ist sehr langsam.", tip:"'Sehr' intensifica el adjetivo, como 'muy'. Die + Sujeto + ist + sehr + adjetivo." },
+];
+let orderScore=0, orderAnswer=[];
+function buildOrder() { showOrderQ(0); }
+function showOrderQ(i) {
+  const c=document.getElementById('orderContainer');
+  if (i>=orderQs.length) {
+    c.innerHTML=`<div class="order-card center">
+      <div style="font-size:3rem">🔀</div>
+      <div style="font-family:'Fredoka One',cursive;font-size:1.6rem;color:var(--schwarz);margin:12px 0">Abschnitt abgeschlossen!</div>
+      <div style="color:var(--muted);margin-bottom:20px">Du hast ${orderScore}/${orderQs.length*10} Punkte</div>
+      <button class="btn btn-schwarz btn-lg" onclick="completeSection('order','dialogue')">Weiter zu Dialogen → 💬</button>
+    </div>`; return;
+  }
+  orderAnswer=[];
+  const q=orderQs[i];
+  const shuffled=shuffle(q.words);
+  c.innerHTML=`
+    <div class="q-progress">Satz ${i+1} von ${orderQs.length} · Punkte: ${orderScore}</div>
+    <div class="order-card">
+      <div style="font-family:'Fredoka One',cursive;font-size:1.1rem;color:var(--schwarz);margin-bottom:8px">Ordne die Wörter:</div>
+      <div class="answer-slots" id="answerSlots"></div>
+      <div class="word-bank" id="wordBank">
+        ${shuffled.map((w,j)=>`<button class="word-tile" id="wt${j}" onclick="addWord('${w.replace(/'/g,"\\'")}',${j})">${w}</button>`).join('')}
+      </div>
+      <div class="flex-center" style="gap:12px;flex-wrap:wrap">
+        <button class="btn btn-rot btn-sm" onclick="clearOrder(${i})">↺ Löschen</button>
+        <button class="btn btn-gruen" onclick="checkOrder(${i})">✔ Prüfen</button>
+      </div>
+      <div class="feedback-box" id="orderFB"></div>
+    </div>`;
+}
+function addWord(word,tileIdx) {
+  const tile=document.getElementById('wt'+tileIdx);
+  if (tile.classList.contains('used')) { orderAnswer=orderAnswer.filter(a=>!(a.word===word&&a.tileIdx===tileIdx)); tile.classList.remove('used'); }
+  else { orderAnswer.push({word,tileIdx}); tile.classList.add('used'); }
+  document.getElementById('answerSlots').innerHTML=orderAnswer.map((a,j)=>`<span class="answer-chip" onclick="removeChip(${j})">${a.word}</span>`).join('');
+}
+function removeChip(j) {
+  const removed=orderAnswer.splice(j,1)[0];
+  document.getElementById('wt'+removed.tileIdx).classList.remove('used');
+  document.getElementById('answerSlots').innerHTML=orderAnswer.map((a,k)=>`<span class="answer-chip" onclick="removeChip(${k})">${a.word}</span>`).join('');
+}
+function clearOrder(i) { orderAnswer=[]; showOrderQ(i); }
+function checkOrder(i) {
+  const q=orderQs[i];
+  const attempt=orderAnswer.map(a=>a.word).join(' ');
+  const fb=document.getElementById('orderFB');
+  if (attempt.toLowerCase()===q.answer.toLowerCase()) {
+    orderScore+=10; addXP(15); addCoins(3);
+    fb.className='feedback-box ok show';
+    fb.innerHTML=`✅ Richtig! "${q.answer}" +10 Pkt<br><small>💡 ${q.tip}</small>`;
+    speak(q.answer);
+  } else {
+    fb.className='feedback-box fail show';
+    fb.innerHTML=`❌ Richtige Antwort: "<strong>${q.answer}</strong>"<br><small>💡 ${q.tip}</small>`;
+  }
+  fb.innerHTML += `<div class="next-btn-wrap"><button class="btn btn-gold btn-sm" onclick="showOrderQ(${i+1})">Weiter →</button></div>`;
+}
+
+// ═══════════════════════════════════════
+// S7 – DIALOGE
+// ═══════════════════════════════════════
+const dialogues = [
+  {
+    scene:"🛫", title:"Am Flughafen", subtitle:"En el aeropuerto",
+    lines:[
+      { who:"A", de:"Entschuldigung. Wo ist der Tierbereich?", es:"Perdón. ¿Dónde está el área para animales?" },
+      { who:"B", de:"Er ist in der Nähe von Tor 5. Haben Sie ein Haustier?", es:"Está cerca de la Puerta 5. ¿Tiene una mascota?" },
+      { who:"A", de:"Ja! Ich habe einen Hund. Er heißt Max.", es:"¡Sí! Tengo un perro. Se llama Max." },
+      { who:"B", de:"Oh, wie süß! Ist er groß oder klein?", es:"¡Qué tierno! ¿Es grande o pequeño?" },
+      { who:"A", de:"Er ist klein, aber sehr schnell!", es:"¡Es pequeño pero muy rápido!" },
+    ]
+  },
+  {
+    scene:"🏨", title:"Im Hotel", subtitle:"En el hotel",
+    lines:[
+      { who:"B", de:"Willkommen! Brauchen Sie ein Zimmer mit Haustier?", es:"¡Bienvenido! ¿Necesita una habitación con mascotas?" },
+      { who:"A", de:"Ja, bitte. Ich habe eine Katze.", es:"Sí, por favor. Tengo un gato." },
+      { who:"B", de:"Kein Problem. Katzen sind hier erlaubt.", es:"Sin problema. Los gatos están permitidos aquí." },
+      { who:"A", de:"Super! Kann ich hier Fischfutter kaufen?", es:"¡Genial! ¿Puedo comprar comida para peces aquí?" },
+      { who:"B", de:"Ja! Das Zoogeschäft ist im 2. Stock.", es:"¡Sí! La tienda de animales está en el 2º piso." },
+    ]
+  },
+  {
+    scene:"🍽️", title:"Im Restaurant", subtitle:"En el restaurante",
+    lines:[
+      { who:"A", de:"Dieses Restaurant hat Tierbilder!", es:"¡Este restaurante tiene fotos de animales!" },
+      { who:"B", de:"Ja! Schau – da ist ein Löwe und ein Tiger.", es:"¡Sí! Mira – hay un león y un tigre." },
+      { who:"A", de:"Cool! Kann ich den Fisch haben, bitte?", es:"¡Genial! ¿Me puede traer el pescado, por favor?" },
+      { who:"B", de:"Natürlich. Und was möchten Sie trinken?", es:"Por supuesto. ¿Y qué desea tomar?" },
+      { who:"A", de:"Orangensaft, bitte. Danke schön!", es:"Jugo de naranja, por favor. ¡Muchas gracias!" },
+    ]
+  },
+  {
+    scene:"🛍️", title:"Im Geschäft", subtitle:"En la tienda",
+    lines:[
+      { who:"A", de:"Ich möchte ein Kuscheltier kaufen.", es:"Quiero comprar un peluche de animal." },
+      { who:"B", de:"Wir haben Elefanten, Löwen und Affen!", es:"¡Tenemos elefantes, leones y monos!" },
+      { who:"A", de:"Was kostet die Giraffe?", es:"¿Cuánto cuesta la jirafa?" },
+      { who:"B", de:"Sie kostet zehn Euro.", es:"Cuesta diez euros." },
+      { who:"A", de:"Ich nehme sie! Kann ich mit Karte zahlen?", es:"¡Me la llevo! ¿Puedo pagar con tarjeta?" },
+    ]
+  },
+  {
+    scene:"🚕", title:"Im Taxi", subtitle:"En el taxi",
+    lines:[
+      { who:"A", de:"Zum Tierpark, bitte!", es:"¡Al parque de animales, por favor!" },
+      { who:"B", de:"Gerne! Mögen Sie Tiere?", es:"¡Con gusto! ¿Le gustan los animales?" },
+      { who:"A", de:"Ja! Meine Lieblingstiere sind Elefanten und Bären.", es:"¡Sí! Mis animales favoritos son los elefantes y los osos." },
+      { who:"B", de:"Der Zoo hat auch Löwenbabys!", es:"¡El zoológico también tiene cachorros de leones!" },
+      { who:"A", de:"Wunderbar! Wie lange dauert es bis dahin?", es:"¡Maravilloso! ¿Cuánto tiempo tardamos en llegar?" },
+    ]
+  }
+];
+function buildDialogues() {
+  const tabs=document.getElementById('dialogueTabs');
+  dialogues.forEach((d,i)=>{
+    const btn=document.createElement('button');
+    btn.className='dtab'+(i===0?' active':'');
+    btn.textContent=d.scene+' '+d.title;
+    btn.onclick=()=>showDialogue(i);
+    tabs.appendChild(btn);
+  });
+  showDialogue(0);
+}
+function showDialogue(i) {
+  document.querySelectorAll('.dtab').forEach((b,j)=>b.classList.toggle('active',j===i));
+  const d=dialogues[i];
+  let html=`<div class="dialogue-card">
+    <div class="dialogue-header"><div class="dialogue-scene">${d.scene}</div>
+    <div><div class="dialogue-title">${d.title}</div><div class="dialogue-subtitle">${d.subtitle}</div></div></div>`;
+  d.lines.forEach(line=>{
+    const isRight=line.who==='B';
+    html+=`<div class="chat-bubble ${isRight?'right':''}">
+      <div class="chat-avatar ${isRight?'avatar-b':'avatar-a'}">${isRight?'🧳':'👦'}</div>
+      <div class="bubble-text ${isRight?'bubble-b':'bubble-a'}">
+        <span class="bubble-de">${line.de}</span>
+        <span class="bubble-es">${line.es}</span>
+      </div></div>`;
+  });
+  html+=`<div class="center mt16">
+    <button class="btn btn-schwarz btn-sm" onclick="readDialogue(${i})">🔊 Dialog anhören</button>
+  </div></div>`;
+  document.getElementById('dialogueContent').innerHTML=html;
+}
+function readDialogue(i) {
+  const d=dialogues[i]; let idx=0;
+  function sayNext() { if(idx<d.lines.length){ speak(d.lines[idx].de); idx++; setTimeout(sayNext,2500); } }
+  sayNext();
+}
+
+// ═══════════════════════════════════════
+// S8 – REISE-CHALLENGE
+// ═══════════════════════════════════════
+const challenges = [
+  {
+    scene:"🎡", context:"Du bist im Berliner Zoo mit deiner Familie.",
+    situation:"Ein Wärter fragt dich, ob du die Tiere sehen möchtest. Was sagst du?",
+    question:"Was ist die BESTE Antwort auf: 'Möchtest du die Tiere sehen?'",
+    options:[
+      { text:"A) Ja, bitte! Ich liebe Elefanten!", correct:true, exp:"¡Perfecto! 'Ja, bitte!' (sí, por favor) + mencionar tu animal favorito. ¡Muy natural en alemán!" },
+      { text:"B) Ich esse ein Sandwich.", correct:false, exp:"'Ich esse' = yo como. Pero no responde la pregunta sobre los animales." },
+      { text:"C) Mein Name ist Pedro.", correct:false, exp:"Decir tu nombre no responde si quieres ver los animales o no." },
+    ]
+  },
+  {
+    scene:"🦁", context:"Du bist in einer Safari und siehst ein riesiges Tier.",
+    situation:"Du möchtest den Namen des Tieres auf Deutsch wissen. Wie fragst du?",
+    question:"Wie fragst du nach dem Namen des Tieres auf Deutsch?",
+    options:[
+      { text:"A) Wo ist die Toilette?", correct:false, exp:"'Wo ist die Toilette?' = ¿Dónde está el baño? No pregunta el nombre del animal." },
+      { text:"B) Was ist das für ein Tier?", correct:true, exp:"¡Excelente! 'Was ist das für ein Tier?' = ¿Qué tipo de animal es ese? Es la pregunta perfecta." },
+      { text:"C) Ich möchte ein Eis.", correct:false, exp:"'Ich möchte ein Eis' = quiero un helado. No tiene relación con el animal." },
+    ]
+  },
+  {
+    scene:"🐘", context:"Im Zoogeschäft möchtest du ein Kuscheltier kaufen.",
+    situation:"Der Verkäufer fragt: 'Welches Tier magst du?'",
+    question:"Was ist die BESTE Antwort?",
+    options:[
+      { text:"A) Mein Lieblingstier ist der Elefant!", correct:true, exp:"¡Perfecto! 'Mein Lieblingstier ist...' = Mi animal favorito es... Respuesta completa y natural." },
+      { text:"B) Ich kann nicht schwimmen.", correct:false, exp:"'Ich kann nicht schwimmen' = no sé nadar. No responde cuál es tu animal favorito." },
+      { text:"C) Der Park ist geschlossen.", correct:false, exp:"'Der Park ist geschlossen' = el parque está cerrado. No responde la pregunta del vendedor." },
+    ]
+  },
+];
+let challengeScore=0;
+function buildChallenge() { showChallenge(0); }
+function showChallenge(i) {
+  const c=document.getElementById('challengeContainer');
+  if (i>=challenges.length) {
+    c.innerHTML=`<div class="challenge-q center">
+      <div style="font-size:3rem">🏅</div>
+      <div style="font-family:'Fredoka One',cursive;font-size:1.6rem;color:var(--schwarz);margin:12px 0">Challenge abgeschlossen!</div>
+      <div style="color:var(--muted);margin-bottom:20px">Punkte: ${challengeScore}/${challenges.length*15}</div>
+      <button class="btn btn-gold btn-lg" onclick="completeSection('challenge','quiz')">Weiter zum Quiz 🏆</button>
+    </div>`; return;
+  }
+  const ch=challenges[i];
+  const optsHTML=ch.options.map((o,j)=>`
+    <button class="copt" onclick="checkChallenge(this,${o.correct},'${o.exp.replace(/'/g,"\\'")}',${i})">
+      ${o.text}
+    </button>`).join('');
+  c.innerHTML=`
+    <div class="challenge-scene">
+      <span class="challenge-emoji">${ch.scene}</span>
+      <div class="challenge-title">${ch.context}</div>
+      <div class="challenge-desc">${ch.situation}</div>
+    </div>
+    <div class="challenge-q">
+      <h3>📍 ${ch.question}</h3>
+      <div class="challenge-options">${optsHTML}</div>
+      <div class="feedback-box" id="challengeFB"></div>
+    </div>
+    <div class="q-progress" style="text-align:right">Challenge ${i+1}/${challenges.length}</div>`;
+}
+function checkChallenge(btn,isCorrect,exp,i) {
+  btn.closest('.challenge-q').querySelectorAll('.copt').forEach(b=>b.disabled=true);
+  const fb=document.getElementById('challengeFB');
+  if (isCorrect) { btn.classList.add('correct'); challengeScore+=15; addXP(20); addCoins(5); fb.className='feedback-box ok show'; fb.innerHTML=`✅ Richtig! +15 Pkt<br><small>${exp}</small>`; }
+  else { btn.classList.add('wrong'); fb.className='feedback-box fail show'; fb.innerHTML=`❌ ${exp}`; }
+  fb.innerHTML += `<div class="next-btn-wrap"><button class="btn btn-gold btn-sm" onclick="showChallenge(${i+1})">Weiter →</button></div>`;
+}
+
+// ═══════════════════════════════════════
+// S9 – QUIZ
+// ═══════════════════════════════════════
+const quizQs = [
+  { q:"Wie heißt '🐶' auf Deutsch?", opts:["der Hund","die Katze","der Vogel","der Fisch"], correct:"der Hund" },
+  { q:"Wie heißt '🦁' auf Deutsch?", opts:["der Tiger","der Bär","der Löwe","das Pferd"], correct:"der Löwe" },
+  { q:"Was bedeutet 'der Elefant'?", opts:["El tigre","El elefante","El mono","El oso"], correct:"El elefante" },
+  { q:"Welches Tier SCHWIMMT?", opts:["Vogel 🐦","Fisch 🐟","Pferd 🐴","Schlange 🐍"], correct:"Fisch 🐟" },
+  { q:"Welches Tier FLIEGT?", opts:["Hund 🐶","Schildkröte 🐢","Vogel 🐦","Bär 🐻"], correct:"Vogel 🐦" },
+  { q:"'Ich ____ einen Hund.' – Ergänze:", opts:["hat","bin","habe","ist"], correct:"habe" },
+  { q:"Was bedeutet 'der Hase'?", opts:["La serpiente","El conejo","La rana","El oso"], correct:"El conejo" },
+  { q:"Die Giraffe hat einen langen ____.", opts:["Schwanz","Hals","Rücken","Kopf"], correct:"Hals" },
+  { q:"Was bedeutet 'schnell' auf Spanisch?", opts:["Lento","Pequeño","Rápido","Grande"], correct:"Rápido" },
+  { q:"Welcher Satz ist KORREKT?", opts:["Sie habe eine Katze.","Sie hat eine Katze.","Sie ist eine Katze.","Sie kann eine Katze."], correct:"Sie hat eine Katze." },
+  { q:"Welcher Artikel hat 'Schildkröte'?", opts:["der","das","die","ein"], correct:"die" },
+  { q:"'____ zwei Löwen im Zoo.' – Ergänze:", opts:["Ich bin","Sie hat","Es gibt","Wir sind"], correct:"Es gibt" },
+  { q:"Was bedeutet 'Tiger' auf Spanisch?", opts:["León","Oso","Caballo","Tigre"], correct:"Tigre" },
+  { q:"Welches Tier SCHLÄFT im Winter?", opts:["Fisch 🐟","Bär 🐻","Vogel 🐦","Affe 🐒"], correct:"Bär 🐻" },
+  { q:"'Kannst du einen Vogel ____?' – Ergänze:", opts:["hat","sehen","ist","sind"], correct:"sehen" },
+  { q:"Was bedeutet 'die Schlange'?", opts:["La rana","La tortuga","La serpiente","El oso"], correct:"La serpiente" },
+  { q:"'Mein Hund ____ schnell.' – Ergänze:", opts:["laufen","laufend","läuft","lief"], correct:"läuft" },
+  { q:"Was bedeutet 'Affe' auf Spanisch?", opts:["Tigre","Mono","Conejo","Rana"], correct:"Mono" },
+  { q:"Welcher Satz über den Zoo ist KORREKT?", opts:["Es gibt Tiere im Zoo.","Der Zoo ist Tiere.","Im Zoo Tiere ist.","Zoo gibt Tiere es."], correct:"Es gibt Tiere im Zoo." },
+  { q:"Was bedeutet 'die Giraffe'?", opts:["El caballo","La jirafa","El elefante","El tigre"], correct:"La jirafa" },
+];
+let quizScore=0, quizResults=[];
+function buildQuiz() { window._quizData=shuffle(quizQs).slice(0,20); showQuizQ(0); }
+function showQuizQ(i) {
+  const c=document.getElementById('quizContainer');
+  const data=window._quizData;
+  if (i>=data.length) { showQuizResults(); return; }
+  const q=data[i];
+  const pct=Math.round((i/data.length)*100);
+  const opts=shuffle(q.opts);
+  const optsHTML=opts.map(o=>`<button class="qopt" onclick="checkQuiz(this,'${o.replace(/'/g,"\\'")}','${q.correct.replace(/'/g,"\\'")}',${i})">${o}</button>`).join('');
+  c.innerHTML=`
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+    <div class="quiz-q-num">Frage ${i+1} von ${data.length} · Punkte: ${quizScore}</div>
+    <div class="quiz-card">
+      <div class="quiz-question">${q.q}</div>
+      <div class="quiz-options">${optsHTML}</div>
+      <div class="feedback-box" id="quizFB"></div>
+    </div>`;
+}
+function checkQuiz(btn,selected,correct,i) {
+  btn.closest('.quiz-card').querySelectorAll('.qopt').forEach(b=>b.disabled=true);
+  const fb=document.getElementById('quizFB');
+  const ok=selected===correct;
+  if (ok) { btn.classList.add('correct'); quizScore+=5; addXP(5); fb.className='feedback-box ok show'; fb.innerHTML='✅ Richtig! +5 Punkte'; }
+  else { btn.classList.add('wrong'); btn.closest('.quiz-card').querySelectorAll('.qopt').forEach(b=>{ if(b.textContent===correct) b.classList.add('correct'); }); fb.className='feedback-box fail show'; fb.innerHTML=`❌ Antwort: <strong>${correct}</strong>`; }
+  quizResults.push(ok);
+  fb.innerHTML += `<div class="next-btn-wrap"><button class="btn btn-gold btn-sm" onclick="showQuizQ(${i+1})">Weiter →</button></div>`;
+}
+function showQuizResults() {
+  completeSection('quiz','results');
+  const total=window._quizData.length*5;
+  const pct=Math.round((quizScore/total)*100);
+  let medal,level,levelClass,msg;
+  if (pct<=40) { medal='🥉'; level='Bronze'; levelClass='level-bronze'; msg='Übe weiter! Du kannst noch viel besser werden. Wiederhole den Wortschatz und versuche es nochmal.'; }
+  else if (pct<=70) { medal='🥈'; level='Silber'; levelClass='level-silver'; msg='Du machst das sehr gut! Du kennst schon viele Wörter. Noch etwas Übung und du erreichst Gold!'; }
+  else { medal='🥇'; level='Gold'; levelClass='level-gold'; msg='Ausgezeichnete Arbeit! Du bist ein Tier-Experte auf Deutsch! Weiter so!'; confettiEffect(); }
+  addXP(pct>=70?100:pct>=41?60:30); addCoins(pct>=70?50:pct>=41?30:10);
+  const badges=[]; 
+  if(state.completedSections.length>=5) badges.push({icon:'🎯',name:'Fleißig!'});
+  if(quizScore>=80) badges.push({icon:'🌟',name:'Superstar'});
+  badges.push({icon:'🐾',name:'Tier-Experte'});
+  if(pct>=70) badges.push({icon:'🏅',name:'Gold-Level'});
+  badges.push({icon:'🇩🇪',name:'Spricht Deutsch!'});
+  const badgesHTML=badges.map(b=>`<div class="badge-item"><div class="b-icon">${b.icon}</div><div class="b-name">${b.name}</div></div>`).join('');
+  const correct=quizResults.filter(Boolean).length;
+  document.getElementById('resultsContainer').innerHTML=`
+    <div class="results-panel">
+      <div class="medal">${medal}</div>
+      <div class="result-score">${quizScore}/${total}</div>
+      <div class="result-label">${correct} richtige von ${window._quizData.length}</div>
+      <div class="result-level ${levelClass}">${level} – ${pct}%</div>
+      <p style="color:var(--muted);max-width:380px;margin:0 auto 20px;font-size:0.95rem">${msg}</p>
+      <div class="xp-gain">+${state.xp} XP Gesamt · ${state.coins} 🪙 Münzen</div>
+      <div style="font-family:'Fredoka One',cursive;font-size:1.1rem;color:var(--schwarz);margin:16px 0">🎖️ Verdiente Abzeichen</div>
+      <div class="badges-earned">${badgesHTML}</div>
+      <div style="margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-schwarz" onclick="location.reload()">🔄 Lektion wiederholen</button>
+        <button class="btn btn-gold" onclick="goSection('vocab',document.querySelector('[data-section=vocab]'))">📚 Wortschatz wiederholen</button>
+      </div>
+    </div>`;
+  showModal(medal,'Lektion abgeschlossen!',`${level} · ${pct}% richtig · +${state.xp} XP`);
+}
+
+// ═══════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  buildVocab(); buildFlashcards(); buildMatch(); buildListen();
+  buildFill(); buildOrder(); buildDialogues(); buildChallenge(); buildQuiz();
+});
+</script>
+</body>
+</html>
